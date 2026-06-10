@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Light theme: CSS variables for shadcn-style tokens (background, foreground, card, etc.). */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 10% 3.9%;
+
+    --radius: 0.5rem;
+  }
+
+  /* Dark theme overrides for the same tokens. */
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border !scroll-smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    scroll-padding-top: 7rem;
+  }
+  button {
+    @apply active:outline-none;
+  }
+  [data-section] {
+    scroll-margin-top: 7rem;
+  }
+}
+
+/* Reusable utility for section titles (e.g. "My work experience"). */
+@layer utilities {
+  .heading {
+    @apply font-bold text-4xl md:text-5xl text-center;
+  }
+
+  .scroll-card-reveal {
+    position: relative;
+    opacity: 0;
+    filter: blur(12px);
+    transform-origin: center;
+    transform: perspective(900px) translate3d(0, 42px, 0) rotateX(7deg)
+      scale(0.96);
+    transition:
+      border-color 300ms ease,
+      box-shadow 300ms ease,
+      transform 300ms ease;
+  }
+
+  .scroll-card-reveal::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    pointer-events: none;
+    background: linear-gradient(
+      110deg,
+      transparent 20%,
+      rgba(203, 172, 249, 0.18) 45%,
+      transparent 68%
+    );
+    opacity: 0;
+    transform: translateX(-130%);
+  }
+
+  .scroll-card-reveal.is-visible {
+    animation: cardScrollReveal 850ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .scroll-card-reveal.is-visible::after {
+    animation: cardScrollSheen 900ms ease-out both;
+  }
+
+  .scroll-card-reveal:hover {
+    box-shadow:
+      0 0 0 1px rgba(203, 172, 249, 0.22),
+      0 18px 70px rgba(203, 172, 249, 0.13);
+  }
+}
+
+@keyframes cardScrollReveal {
+  0% {
+    opacity: 0;
+    filter: blur(12px);
+    transform: perspective(900px) translate3d(0, 42px, 0) rotateX(7deg)
+      scale(0.96);
+    box-shadow: 0 0 0 0 rgba(203, 172, 249, 0);
+  }
+
+  70% {
+    box-shadow: 0 24px 80px rgba(203, 172, 249, 0.2);
+  }
+
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+    box-shadow: 0 0 0 0 rgba(203, 172, 249, 0);
+  }
+}
+
+@keyframes cardScrollSheen {
+  0% {
+    opacity: 0;
+    transform: translateX(-130%);
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(130%);
+  }
+}
